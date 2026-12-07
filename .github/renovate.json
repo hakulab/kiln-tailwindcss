@@ -1,4 +1,26 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>hakulab/devkit#v3"]
+  "extends": ["github>hakulab/devkit#v4"],
+  "lockFileMaintenance": {
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Node runtime dependencies"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Node runtime dependencies (major)"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
+      "automerge": false
+    }
+  ]
 }
