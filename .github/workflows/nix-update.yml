@@ -1,0 +1,17 @@
+name: Nix Update
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  nix-update:
+    uses: hakulab/devkit/.github/workflows/nix-update.yml@v8
+    with:
+      packages: default
+    secrets:
+      APP_ID: ${{ secrets.CI_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.CI_APP_PRIVATE_KEY }}
