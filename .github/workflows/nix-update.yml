@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   nix-update:
-    uses: hakulab/devkit/.github/workflows/nix-update.yml@v9
+    uses: hakulab/devkit/.github/workflows/nix-update.yml@v12
     with:
       packages: default
     secrets:
