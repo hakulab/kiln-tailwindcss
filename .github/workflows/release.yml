@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check the package version
         run: |
@@ -32,7 +34,7 @@ jobs:
           fi
 
       - name: Wait for CI on the tagged commit
-        uses: hakulab/devkit/.github/actions/tagged-ci@v9
+        uses: hakulab/devkit/.github/actions/tagged-ci@v12
 
   publish:
     name: Publish npm Package
@@ -46,9 +48,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v9
+        uses: hakulab/devkit/.github/actions/setup-nix@v12
 
       # A tag checkout is on no branch, which pnpm's git checks reject.
       - name: Publish package

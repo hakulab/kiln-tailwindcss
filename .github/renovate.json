@@ -1,27 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>hakulab/devkit#v9"],
-  "gitIgnoredAuthors": ["370267294+hakula-ci-bot[bot]@users.noreply.github.com"],
-  "lockFileMaintenance": {
-    "automerge": false
-  },
-  "packageRules": [
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "Node runtime dependencies"
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "Node runtime dependencies (major)"
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies", "pnpm-workspace.overrides"],
-      "automerge": false
-    }
-  ]
+  "extends": ["github>hakulab/devkit#v12"]
 }
