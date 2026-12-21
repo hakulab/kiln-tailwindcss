@@ -15,10 +15,13 @@ concurrency:
 
 jobs:
   nix:
-    uses: hakulab/devkit/.github/workflows/nix.yml@v9
+    uses: hakulab/devkit/.github/workflows/nix.yml@v12
     permissions:
       contents: read
       id-token: write
+    with:
+      update-packages: default
+    secrets: inherit
 
   package:
     name: Package Check
@@ -31,9 +34,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v9
+        uses: hakulab/devkit/.github/actions/setup-nix@v12
 
       - name: Pack package
         run: nix develop -c pnpm pack --pack-destination "$RUNNER_TEMP/npm-package"
@@ -58,6 +63,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -87,4 +94,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v9
+        uses: hakulab/devkit/.github/actions/ci-result@v12
